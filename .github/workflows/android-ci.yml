@@ -2,7 +2,7 @@ name: Android CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, professional-upgrade]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -43,6 +43,9 @@ jobs:
           java -version
           gradle --version
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list_installed
+
+      - name: Run unit tests
+        run: gradle --no-daemon --stacktrace testDebugUnitTest
 
       - name: Build debug APK
         run: gradle --no-daemon --stacktrace assembleDebug
