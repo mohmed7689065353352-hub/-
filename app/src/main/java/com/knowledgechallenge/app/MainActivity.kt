@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -26,13 +27,13 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val Ink=Color(0xFF29243F)
+private val Ink=Color(0xFF10213A)
 private val Panel=Color(0xFFFFFFFF)
-private val Gold=Color(0xFFFF8A45)
+private val Gold=Color(0xFFFFC44D)
 private val Mint=Color(0xFF27BFA8)
 private val Muted=Color(0xFF858097)
-private val Canvas=Color(0xFFF5F2FC)
-private val Purple=Color(0xFF7657D6)
+private val Canvas=Color(0xFF06142B)
+private val Purple=Color(0xFF174F87)
 
 class MainActivity:ComponentActivity(){
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{KnowledgeApp(applicationContext)}}
@@ -777,7 +778,7 @@ private val bank=listOf(
 
 
 )
-private fun normalize(v:String)=v.trim().lowercase().replace("أ","ا").replace("إ","ا").replace("آ","ا").replace("ى","ي").replace("ة","ه").replace(Regex("[ًٌٍَُِّْـ\\u200f\\u200e]"),"").replace(Regex("\\s+")," ")
+private fun normalize(v:String)=normalizeAnswer(v)
 
 @Composable private fun KnowledgeApp(context:Context){
  val prefs=remember{context.getSharedPreferences("knowledge_progress",Context.MODE_PRIVATE)}
@@ -802,56 +803,112 @@ private fun normalize(v:String)=v.trim().lowercase().replace("أ","ا").replace(
  }
 }
 @Composable private fun HomeScreen(score:Int,solved:Int,streak:Int,onStart:(Mode)->Unit){
- val bg=Color(0xFF090D2B); val ink=Color(0xFF29243F); val muted=Color(0xFF858097)
- Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF080D2C),Color(0xFF17134A),Color(0xFF26145A),Color(0xFF090D2B)))).verticalScroll(rememberScrollState()).padding(horizontal=18.dp, vertical=16.dp)){
+ val navy=Color(0xFF07152F)
+ val deep=Color(0xFF020A1B)
+ val gold=Color(0xFFFFC44D)
+ val softGold=Color(0xFFFFE4A0)
+ val modes=Mode.values().toList()
+ val symbols=listOf("🕵️","🧩","⚖️","🧠","🔢","✍️")
+ val accents=listOf(Color(0xFF1C4E82),Color(0xFF553A85),Color(0xFF17634F),Color(0xFF8A4C1F),Color(0xFF155A76),Color(0xFF813B64))
+ Column(
+  Modifier.fillMaxSize()
+   .background(Brush.verticalGradient(listOf(Color(0xFF06142D),Color(0xFF0A2850),Color(0xFF031027))))
+   .verticalScroll(rememberScrollState())
+   .padding(horizontal=16.dp,vertical=14.dp)
+ ){
   Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
    Row(verticalAlignment=Alignment.CenterVertically){
-    Image(painter=painterResource(id=R.drawable.ic_launcher),contentDescription="شعار تحدي المعرفة",modifier=Modifier.size(48.dp))
-    Spacer(Modifier.width(10.dp));Column{Text("تحدّي المعرفة",color=Color.White,fontSize=21.sp,fontWeight=FontWeight.ExtraBold);Text("العب بذكاء… واصنع إنجازك",color=Color(0xFFBFC9F8),fontSize=11.sp)}
+    Box(Modifier.size(52.dp).background(Brush.linearGradient(listOf(Color(0xFFFFE9A8),Color(0xFFD99122))),RoundedCornerShape(17.dp)).padding(2.dp).background(navy,RoundedCornerShape(15.dp)),contentAlignment=Alignment.Center){
+     Text("🏆",fontSize=28.sp)
+    }
+    Spacer(Modifier.width(11.dp))
+    Column{
+     Text("تحدّي الثقافة",color=Color.White,fontSize=21.sp,fontWeight=FontWeight.Black)
+     Text("اختبر معلوماتك… وكن الأفضل",color=softGold,fontSize=10.sp,fontWeight=FontWeight.SemiBold)
+    }
    }
-   Row(Modifier.background(Color.White,RoundedCornerShape(20.dp)).padding(horizontal=12.dp,vertical=9.dp),verticalAlignment=Alignment.CenterVertically){Text("🪙",fontSize=16.sp);Spacer(Modifier.width(5.dp));Text(score.toString(),color=ink,fontWeight=FontWeight.Bold,fontSize=14.sp)}
+   Box(Modifier.background(Color(0xFF142B4D),RoundedCornerShape(22.dp)).border(1.dp,Color(0xFFB9822B),RoundedCornerShape(22.dp)).padding(horizontal=12.dp,vertical=9.dp)){
+    Row(verticalAlignment=Alignment.CenterVertically){Text("⭐",fontSize=16.sp);Spacer(Modifier.width(5.dp));Text(score.toString(),color=gold,fontWeight=FontWeight.ExtraBold,fontSize=14.sp)}
+   }
   }
   Spacer(Modifier.height(18.dp))
-  Box(Modifier.fillMaxWidth().height(205.dp).background(Brush.linearGradient(listOf(Color(0xFF7356D8),Color(0xFFAA83F2),Color(0xFFFFB27E))),RoundedCornerShape(28.dp)).padding(18.dp)){
-   Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.65f)){
-    Text("تحدّى عقلك اليوم!",color=Color.White,fontSize=23.sp,fontWeight=FontWeight.ExtraBold,lineHeight=30.sp)
-    Spacer(Modifier.height(7.dp));Text("أسئلة ممتعة، ألغاز ذكية، ومنافسة ترفع رصيدك من المعرفة.",color=Color.White,fontSize=12.sp,lineHeight=19.sp)
+  Box(
+   Modifier.fillMaxWidth().height(218.dp)
+    .background(Brush.linearGradient(listOf(Color(0xFF0C3970),Color(0xFF071B3C),Color(0xFF173E67))),RoundedCornerShape(27.dp))
+    .border(1.5.dp,Brush.linearGradient(listOf(Color(0xFFFFE5A0),Color(0xFFB97920),Color(0xFFFFD56B))),RoundedCornerShape(27.dp))
+    .padding(19.dp)
+  ){
+   Box(Modifier.size(170.dp).align(Alignment.CenterEnd).background(Color(0x16FFFFFF),RoundedCornerShape(100.dp)))
+   Box(Modifier.size(118.dp).align(Alignment.CenterEnd).padding(10.dp).background(Color(0x12FFFFFF),RoundedCornerShape(100.dp)))
+   Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.68f)){
+    Text("رحلتك إلى القمة تبدأ هنا",color=softGold,fontSize=11.sp,fontWeight=FontWeight.Bold)
+    Spacer(Modifier.height(7.dp))
+    Text("هل أنت مستعد\nلتحدّي الأذكياء؟",color=Color.White,fontSize=23.sp,fontWeight=FontWeight.Black,lineHeight=31.sp)
+    Spacer(Modifier.height(8.dp))
+    Text("مئات الأسئلة في المعرفة والتاريخ والعلوم… أثبت تميّزك.",color=Color(0xFFD5E5FA),fontSize=11.sp,lineHeight=18.sp)
     Spacer(Modifier.height(13.dp))
-    Row(Modifier.background(Color.White,RoundedCornerShape(22.dp)).clickable{onStart(Mode.RIDDLE)}.padding(horizontal=16.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically){Text("ابدأ التحدي",color=Color(0xFF7356D8),fontWeight=FontWeight.Bold,fontSize=12.sp);Spacer(Modifier.width(7.dp));Text("←",color=Color(0xFF7356D8),fontWeight=FontWeight.Bold)}
+    Row(Modifier.background(Brush.horizontalGradient(listOf(Color(0xFFFFE18A),Color(0xFFE99B19))),RoundedCornerShape(24.dp)).clickable{onStart(Mode.RIDDLE)}.padding(horizontal=18.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically){
+     Text("ابدأ التحدي",color=Color(0xFF17233B),fontSize=13.sp,fontWeight=FontWeight.Black)
+     Spacer(Modifier.width(8.dp));Text("▶",color=Color(0xFF17233B),fontSize=12.sp)
+    }
    }
-   Text("🏆",fontSize=76.sp,modifier=Modifier.align(Alignment.CenterEnd).padding(end=1.dp))
-   Text("✨",fontSize=28.sp,modifier=Modifier.align(Alignment.TopEnd).padding(end=12.dp))
-   Text("🧩",fontSize=30.sp,modifier=Modifier.align(Alignment.BottomEnd).padding(end=16.dp,bottom=8.dp))
+   Text("👑",fontSize=76.sp,modifier=Modifier.align(Alignment.CenterEnd).padding(end=0.dp))
+   Text("✦",color=gold,fontSize=23.sp,modifier=Modifier.align(Alignment.TopEnd).padding(8.dp))
   }
-  Spacer(Modifier.height(17.dp))
+  Spacer(Modifier.height(15.dp))
   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(9.dp)){
-   MiniStat("⭐","النقاط",score.toString(),Modifier.weight(1f))
-   MiniStat("🎯","تم حلها",solved.toString(),Modifier.weight(1f))
-   MiniStat("🔥","متتالية",streak.toString(),Modifier.weight(1f))
+   PremiumStat("⭐","رصيدك",score.toString(),Modifier.weight(1f))
+   PremiumStat("🏆","الإجابات الصحيحة",solved.toString(),Modifier.weight(1f))
+   PremiumStat("🔥","سلسلة النجاح",streak.toString(),Modifier.weight(1f))
   }
   Spacer(Modifier.height(22.dp))
-  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){Text("اختر مغامرتك",color=Color.White,fontSize=19.sp,fontWeight=FontWeight.ExtraBold);Text("٦ أنماط",color=Color(0xFF7657D6),fontSize=11.sp,fontWeight=FontWeight.Bold)}
-  Text("كل نمط يختبر مهارة مختلفة لديك",color=Color(0xFFBFC9F8),fontSize=12.sp,modifier=Modifier.padding(top=4.dp,bottom=13.dp))
-  val colors=listOf(Color(0xFFFFEEE4),Color(0xFFEDE8FF),Color(0xFFE1F7F4),Color(0xFFFFF3D9),Color(0xFFE5F0FF),Color(0xFFFFE8F1))
-  val emojis=listOf("🕵️","🧩","⚡","🧠","🔢","✍️")
-  Mode.values().toList().chunked(2).forEachIndexed{row,group->
-   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(11.dp)){
+  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
+   Text("اختر نمط التحدي",color=Color.White,fontSize=18.sp,fontWeight=FontWeight.Black)
+   Text("٦ أنماط • اختر مهارتك",color=softGold,fontSize=10.sp,fontWeight=FontWeight.Bold)
+  }
+  Text("كل نمط يمنحك تجربة مختلفة لاختبار معرفتك",color=Color(0xFFB7CBE5),fontSize=11.sp,modifier=Modifier.padding(top=5.dp,bottom=12.dp))
+  modes.chunked(2).forEachIndexed{row,group->
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)){
     group.forEachIndexed{col,mode->
      val i=row*2+col
-     Column(Modifier.weight(1f).padding(bottom=11.dp).background(Color(0xFFF8F7FF),RoundedCornerShape(21.dp)).clickable{onStart(mode)}.padding(14.dp)){
+     Column(
+      Modifier.weight(1f).padding(bottom=10.dp)
+       .background(Brush.linearGradient(listOf(accents[i],Color(0xFF0A1C38))),RoundedCornerShape(20.dp))
+       .border(1.dp,Color(0xFFB58A45),RoundedCornerShape(20.dp))
+       .clickable{onStart(mode)}.padding(13.dp)
+     ){
       Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
-       Box(Modifier.size(46.dp).background(colors[i],RoundedCornerShape(15.dp)),contentAlignment=Alignment.Center){Text(emojis[i],fontSize=25.sp)}
-       Text("↗",color=muted,fontSize=17.sp)
+       Box(Modifier.size(43.dp).background(Color(0x22FFFFFF),RoundedCornerShape(14.dp)),contentAlignment=Alignment.Center){Text(symbols[i],fontSize=24.sp)}
+       Text("✦",color=gold,fontSize=16.sp)
       }
-      Spacer(Modifier.height(11.dp));Text(mode.title,color=ink,fontWeight=FontWeight.ExtraBold,fontSize=14.sp)
-      Text(mode.subtitle,color=muted,fontSize=10.sp,lineHeight=15.sp,modifier=Modifier.padding(top=4.dp),maxLines=2)
-      Spacer(Modifier.height(9.dp));Text(bank.count{it.mode==mode}.toString()+" جولات متاحة",color=if(i%2==0)Color(0xFFFF8A45) else Color(0xFF7657D6),fontSize=10.sp,fontWeight=FontWeight.Bold)
+      Spacer(Modifier.height(10.dp))
+      Text(mode.title,color=Color.White,fontSize=14.sp,fontWeight=FontWeight.ExtraBold)
+      Text(mode.subtitle,color=Color(0xFFC7D6EA),fontSize=10.sp,lineHeight=15.sp,modifier=Modifier.padding(top=4.dp),maxLines=2)
+      Spacer(Modifier.height(9.dp))
+      Row(verticalAlignment=Alignment.CenterVertically){
+       Text("★",color=gold,fontSize=11.sp)
+       Spacer(Modifier.width(4.dp))
+       Text(bank.count{it.mode==mode}.toString()+" سؤال متاح",color=softGold,fontSize=10.sp,fontWeight=FontWeight.Bold)
+      }
      }
     }
    }
   }
-  Row(Modifier.fillMaxWidth().background(Color(0xFFEDE8FF),RoundedCornerShape(16.dp)).padding(13.dp),verticalAlignment=Alignment.CenterVertically){Text("💡",fontSize=22.sp);Spacer(Modifier.width(9.dp));Column{Text("معلومة صغيرة تصنع فرقاً",color=Color(0xFF7657D6),fontSize=12.sp,fontWeight=FontWeight.Bold);Text("استمر في اللعب، وتعلّم شيئاً جديداً كل يوم.",color=muted,fontSize=10.sp)}}
-  Spacer(Modifier.height(18.dp))
+  Spacer(Modifier.height(3.dp))
+  Row(Modifier.fillMaxWidth().background(Color(0xFF102B4D),RoundedCornerShape(17.dp)).border(1.dp,Color(0xFF8C672F),RoundedCornerShape(17.dp)).padding(13.dp),verticalAlignment=Alignment.CenterVertically){
+   Text("💡",fontSize=23.sp);Spacer(Modifier.width(10.dp))
+   Column{
+    Text("نصيحة البطل",color=softGold,fontSize=12.sp,fontWeight=FontWeight.ExtraBold)
+    Text("استخدم التلميحات بحكمة، واجمع النجوم لتتقدم في التحدي.",color=Color(0xFFD4E1F1),fontSize=10.sp,lineHeight=16.sp)
+   }
+  }
+  Spacer(Modifier.height(16.dp))
+ }
+}
+@Composable private fun PremiumStat(icon:String,label:String,value:String,modifier:Modifier=Modifier){
+ Column(modifier.background(Color(0xFF102849),RoundedCornerShape(17.dp)).border(1.dp,Color(0xFF795D35),RoundedCornerShape(17.dp)).padding(vertical=11.dp,horizontal=8.dp)){
+  Row(verticalAlignment=Alignment.CenterVertically){Text(icon,fontSize=15.sp);Spacer(Modifier.width(5.dp));Text(value,color=Color(0xFFFFD36C),fontSize=18.sp,fontWeight=FontWeight.Black)}
+  Text(label,color=Color(0xFFC3D2E6),fontSize=9.sp,modifier=Modifier.padding(top=4.dp),maxLines=1)
  }
 }
 @Composable private fun MiniStat(icon:String,label:String,value:String,modifier:Modifier=Modifier){
@@ -916,43 +973,73 @@ private fun modeTagline(mode:Mode):String = when(mode){
  var answer by remember(c){mutableStateOf("")}
  var checked by remember(c){mutableStateOf(false)}
  var revealMemory by remember(c){mutableStateOf(true)}
+ val gold=Color(0xFFFFC64E)
+ val pale=Color(0xFFFFE7A6)
  val memorySequence=c.prompt.substringAfter(": ",c.prompt).substringBefore(". ")
  val memoryQuestion=c.prompt.substringAfter(". ","ما العنصر المطلوب؟")
  val correct=c.answers.any{normalize(answer)==normalize(it)}
  LaunchedEffect(c){if(c.mode==Mode.MEMORY){revealMemory=true;kotlinx.coroutines.delay(3500);revealMemory=false}}
- Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF090D2B),Color(0xFF1B1650),Color(0xFF0B1238)))).verticalScroll(rememberScrollState()).padding(18.dp)){
-  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){TextButton(onClick=onBack){Text("→ رجوع",color=Color.White,fontWeight=FontWeight.Bold)};Spacer(Modifier.weight(1f));Text("تحدّي المعرفة",color=Color.White,fontWeight=FontWeight.ExtraBold)}
-  Spacer(Modifier.height(12.dp))
-  ModeHero(c.mode,number,total)
-  Spacer(Modifier.height(14.dp))
-  Column(Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(Purple,Color(0xFFAA83F2))),RoundedCornerShape(24.dp)).padding(18.dp)){
-   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text(c.mode.title,color=Color.White,fontSize=15.sp,fontWeight=FontWeight.Bold);Text("السؤال "+number+" من "+total,color=Color.White,fontSize=12.sp)}
-   Spacer(Modifier.height(13.dp));LinearProgressIndicator(progress={number.toFloat()/total.coerceAtLeast(1)},modifier=Modifier.fillMaxWidth().height(7.dp),color=Color(0xFFFFD18B),trackColor=Color(0x557FFFFFFF))
-   Spacer(Modifier.height(12.dp));Text("🎯  "+c.category,color=Color.White,fontSize=12.sp)
+ Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF06142B),Color(0xFF0B2A50),Color(0xFF041126)))).verticalScroll(rememberScrollState()).padding(horizontal=16.dp,vertical=12.dp)){
+  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+   TextButton(onClick=onBack){Text("‹ رجوع",color=pale,fontWeight=FontWeight.Bold)}
+   Spacer(Modifier.weight(1f))
+   Text("تحدّي الثقافة",color=Color.White,fontWeight=FontWeight.Black,fontSize=16.sp)
+   Spacer(Modifier.weight(1f))
+   Row(verticalAlignment=Alignment.CenterVertically){Text("⭐",fontSize=15.sp);Text(score.toString(),color=gold,fontWeight=FontWeight.ExtraBold)}
   }
-  Spacer(Modifier.height(18.dp))
-  Column(Modifier.fillMaxWidth().background(Color(0xFFF9F8FF),RoundedCornerShape(23.dp)).padding(19.dp)){
-   Text(if(c.mode==Mode.MEMORY&&revealMemory)"احفظ جيداً… ستختفي العناصر بعد لحظات" else "السؤال",color=Gold,fontSize=13.sp,fontWeight=FontWeight.ExtraBold)
-   Spacer(Modifier.height(10.dp));Text(if(c.mode==Mode.MEMORY){if(revealMemory)memorySequence else memoryQuestion}else c.prompt,color=Ink,fontSize=21.sp,fontWeight=FontWeight.Bold,lineHeight=32.sp)
-   if(c.mode==Mode.MEMORY&&revealMemory){Spacer(Modifier.height(10.dp));Text("⏳ احفظ التسلسل الآن",color=Purple,fontSize=12.sp,fontWeight=FontWeight.Bold)}
-  }
-  Spacer(Modifier.height(16.dp))
-  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){Row(verticalAlignment=Alignment.CenterVertically){Text("💡",fontSize=20.sp);Spacer(Modifier.width(7.dp));Text("المساعد الذكي",color=Ink,fontWeight=FontWeight.Bold,fontSize=15.sp)};Text("🪙 "+score,color=Purple,fontWeight=FontWeight.ExtraBold,fontSize=13.sp)}
-  if(clueCount>0)c.clues.take(clueCount).forEach{Text("•  "+it,color=Ink,modifier=Modifier.fillMaxWidth().padding(top=9.dp).background(Color.White,RoundedCornerShape(14.dp)).padding(14.dp),fontSize=13.sp)}
-  if(!checked&&clueCount<c.clues.size){Button(onClick={if(score>=5){onSpend(5);clueCount++;helpMessage="تم خصم 5 عملات وإظهار تلميح جديد."}else helpMessage="رصيدك غير كافٍ. أجب إجابة صحيحة لتحصل على 10 عملات."},modifier=Modifier.fillMaxWidth().padding(top=10.dp),shape=RoundedCornerShape(14.dp),colors=ButtonDefaults.buttonColors(containerColor=Purple)){Text("استخدم المساعدة  •  5 🪙",fontWeight=FontWeight.Bold)}}
-  if(helpMessage.isNotBlank())Text(helpMessage,color=Purple,fontSize=11.sp,modifier=Modifier.padding(top=7.dp))
-  if(clueCount>=c.clues.size)Text("وصلت إلى آخر تلميح لهذا السؤال.",color=Muted,fontSize=11.sp,modifier=Modifier.padding(top=7.dp))
-  Spacer(Modifier.height(12.dp));Text("اكتب إجابتك",color=Ink,fontWeight=FontWeight.Bold,fontSize=14.sp)
-  BasicTextField(value=answer,onValueChange={answer=it},enabled=!checked,singleLine=true,modifier=Modifier.fillMaxWidth().padding(top=9.dp).background(Color.White,RoundedCornerShape(15.dp)).padding(17.dp),textStyle=TextStyle(color=Ink,fontSize=16.sp),decorationBox={inner->if(answer.isEmpty())Text("اكتب إجابتك هنا…",color=Muted);inner()})
-  Spacer(Modifier.height(15.dp))
-  Button(onClick={checked=true},enabled=answer.isNotBlank()&&!checked,modifier=Modifier.fillMaxWidth().height(53.dp),shape=RoundedCornerShape(16.dp),colors=ButtonDefaults.buttonColors(containerColor=Gold,contentColor=Color.White)){Text("تحقّق من الإجابة",fontWeight=FontWeight.Bold)}
-  if(checked){
-   Spacer(Modifier.height(16.dp));Column(Modifier.fillMaxWidth().background(if(correct)Color(0xFFE4F8F1) else Color(0xFFFFF0E8),RoundedCornerShape(18.dp)).padding(16.dp)){
-    Text(if(correct)"🎉 إجابة صحيحة! أحسنت" else "💪 حاول مرة أخرى في الجولة القادمة",color=if(correct)Color(0xFF159A7C) else Color(0xFFCF6C37),fontWeight=FontWeight.ExtraBold,fontSize=17.sp)
-    if(!correct)Text("الإجابة النموذجية: "+c.answers.first(),color=Ink,modifier=Modifier.padding(top=8.dp),fontSize=13.sp)
-    Text(c.explanation,color=Ink,modifier=Modifier.padding(top=9.dp),lineHeight=23.sp,fontSize=13.sp)
+  Spacer(Modifier.height(8.dp))
+  Box(Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(Color(0xFF174D82),Color(0xFF071B39))),RoundedCornerShape(23.dp)).border(1.dp,Color(0xFFC18D3C),RoundedCornerShape(23.dp)).padding(16.dp)){
+   Row(verticalAlignment=Alignment.CenterVertically){
+    Box(Modifier.size(62.dp).background(Color(0x22FFFFFF),RoundedCornerShape(18.dp)),contentAlignment=Alignment.Center){Text(modeArtwork(c.mode),fontSize=35.sp)}
+    Spacer(Modifier.width(12.dp))
+    Column(Modifier.weight(1f)){
+     Text(c.mode.title,color=Color.White,fontSize=18.sp,fontWeight=FontWeight.Black)
+     Text(modeTagline(c.mode),color=Color(0xFFD1E0F2),fontSize=10.sp,lineHeight=15.sp)
+     Spacer(Modifier.height(8.dp))
+     Text("السؤال $number من $total",color=pale,fontSize=11.sp,fontWeight=FontWeight.Bold)
+    }
    }
-   Spacer(Modifier.height(14.dp));Button(onClick={onNext(correct)},modifier=Modifier.fillMaxWidth().height(52.dp),shape=RoundedCornerShape(16.dp),colors=ButtonDefaults.buttonColors(containerColor=Purple)){Text(if(number==total)"ابدأ النمط من جديد" else "التحدي التالي",fontWeight=FontWeight.Bold)}
+   Spacer(Modifier.height(14.dp))
+   LinearProgressIndicator(progress={number.toFloat()/total.coerceAtLeast(1)},modifier=Modifier.fillMaxWidth().height(7.dp),color=gold,trackColor=Color(0x557D9AB8))
   }
+  Spacer(Modifier.height(15.dp))
+  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
+   Text("سؤال التحدي",color=Color.White,fontSize=16.sp,fontWeight=FontWeight.ExtraBold)
+   Box(Modifier.background(Color(0xFF1B3D60),RoundedCornerShape(18.dp)).border(1.dp,Color(0xFF8D6B38),RoundedCornerShape(18.dp)).padding(horizontal=11.dp,vertical=6.dp)){Text(c.category,color=pale,fontSize=10.sp,fontWeight=FontWeight.Bold)}
+  }
+  Spacer(Modifier.height(9.dp))
+  Column(Modifier.fillMaxWidth().background(Color(0xFF102849),RoundedCornerShape(22.dp)).border(1.2.dp,Color(0xFFC18D3C),RoundedCornerShape(22.dp)).padding(17.dp)){
+   Text(if(c.mode==Mode.MEMORY&&revealMemory)"احفظ جيداً… ستختفي العناصر بعد لحظات" else "فكّر جيداً واختر إجابتك",color=gold,fontSize=12.sp,fontWeight=FontWeight.ExtraBold)
+   Spacer(Modifier.height(12.dp))
+   Text(if(c.mode==Mode.MEMORY){if(revealMemory)memorySequence else memoryQuestion}else c.prompt,color=Color.White,fontSize=20.sp,fontWeight=FontWeight.Bold,lineHeight=31.sp)
+   if(c.mode==Mode.MEMORY&&revealMemory){Spacer(Modifier.height(10.dp));Text("⏳ احفظ التسلسل الآن",color=pale,fontSize=11.sp,fontWeight=FontWeight.Bold)}
+  }
+  Spacer(Modifier.height(15.dp))
+  Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){
+   Row(verticalAlignment=Alignment.CenterVertically){Text("💡",fontSize=19.sp);Spacer(Modifier.width(7.dp));Text("مساعد التحدي",color=Color.White,fontWeight=FontWeight.Bold,fontSize=14.sp)}
+   Text("🪙 $score",color=gold,fontWeight=FontWeight.ExtraBold,fontSize=12.sp)
+  }
+  if(clueCount>0)c.clues.take(clueCount).forEach{Text("✦  $it",color=Color(0xFFEAF2FC),modifier=Modifier.fillMaxWidth().padding(top=8.dp).background(Color(0xFF17375A),RoundedCornerShape(13.dp)).border(1.dp,Color(0xFF496B8E),RoundedCornerShape(13.dp)).padding(12.dp),fontSize=12.sp,lineHeight=19.sp)}
+  if(!checked&&clueCount<c.clues.size){
+   Button(onClick={if(score>=5){onSpend(5);clueCount++;helpMessage="تم خصم 5 عملات وإظهار تلميح جديد."}else helpMessage="رصيدك غير كافٍ. أجب إجابة صحيحة لتحصل على 10 عملات."},modifier=Modifier.fillMaxWidth().padding(top=10.dp),shape=RoundedCornerShape(14.dp),colors=ButtonDefaults.buttonColors(containerColor=Color(0xFF174F87),contentColor=Color.White)){Text("استخدم المساعدة  •  5 ⭐",fontWeight=FontWeight.Bold)}
+  }
+  if(helpMessage.isNotBlank())Text(helpMessage,color=pale,fontSize=11.sp,modifier=Modifier.padding(top=7.dp))
+  if(clueCount>=c.clues.size)Text("وصلت إلى آخر تلميح لهذا السؤال.",color=Color(0xFFB8C9DD),fontSize=11.sp,modifier=Modifier.padding(top=7.dp))
+  Spacer(Modifier.height(14.dp))
+  Text("اكتب إجابتك",color=Color.White,fontWeight=FontWeight.Bold,fontSize=14.sp)
+  BasicTextField(value=answer,onValueChange={answer=it},enabled=!checked,singleLine=true,modifier=Modifier.fillMaxWidth().padding(top=9.dp).background(Color(0xFFF8FAFF),RoundedCornerShape(15.dp)).padding(16.dp),textStyle=TextStyle(color=Color(0xFF10213A),fontSize=16.sp,textAlign=TextAlign.Right),decorationBox={inner->if(answer.isEmpty())Text("اكتب إجابتك هنا…",color=Color(0xFF718096));inner()})
+  Spacer(Modifier.height(13.dp))
+  Button(onClick={checked=true},enabled=answer.isNotBlank()&&!checked,modifier=Modifier.fillMaxWidth().height(53.dp),shape=RoundedCornerShape(16.dp),colors=ButtonDefaults.buttonColors(containerColor=gold,contentColor=Color(0xFF17233B))){Text("تحقّق من الإجابة  ✓",fontWeight=FontWeight.Black)}
+  if(checked){
+   Spacer(Modifier.height(14.dp))
+   Column(Modifier.fillMaxWidth().background(if(correct)Color(0xFF103D38) else Color(0xFF482C28),RoundedCornerShape(18.dp)).border(1.dp,if(correct)Color(0xFF3DAA82) else Color(0xFFD58A4A),RoundedCornerShape(18.dp)).padding(15.dp)){
+    Text(if(correct)"🎉 إجابة صحيحة! أحسنت" else "💪 حاول مرة أخرى في الجولة القادمة",color=if(correct)Color(0xFF8CF0C2) else Color(0xFFFFC18A),fontWeight=FontWeight.ExtraBold,fontSize=16.sp)
+    if(!correct)Text("الإجابة النموذجية: "+c.answers.first(),color=Color.White,modifier=Modifier.padding(top=8.dp),fontSize=13.sp)
+    Text(c.explanation,color=Color(0xFFE5EDF7),modifier=Modifier.padding(top=9.dp),lineHeight=23.sp,fontSize=13.sp)
+   }
+   Spacer(Modifier.height(13.dp))
+   Button(onClick={onNext(correct)},modifier=Modifier.fillMaxWidth().height(52.dp),shape=RoundedCornerShape(16.dp),colors=ButtonDefaults.buttonColors(containerColor=Color(0xFF174F87))){Text(if(number==total)"ابدأ النمط من جديد" else "التحدي التالي  ←",fontWeight=FontWeight.Bold,color=Color.White)}
+  }
+  Spacer(Modifier.height(14.dp))
  }
 }
