@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -842,8 +843,7 @@ private fun normalize(v:String)=normalizeAnswer(v)
    Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.68f)){
     Text("رحلتك إلى القمة تبدأ هنا",color=softGold,fontSize=11.sp,fontWeight=FontWeight.Bold)
     Spacer(Modifier.height(7.dp))
-    Text("هل أنت مستعد
-لتحدّي الأذكياء؟",color=Color.White,fontSize=23.sp,fontWeight=FontWeight.Black,lineHeight=31.sp)
+    Text("هل أنت مستعد\nلتحدّي الأذكياء؟",color=Color.White,fontSize=23.sp,fontWeight=FontWeight.Black,lineHeight=31.sp)
     Spacer(Modifier.height(8.dp))
     Text("مئات الأسئلة في المعرفة والتاريخ والعلوم… أثبت تميّزك.",color=Color(0xFFD5E5FA),fontSize=11.sp,lineHeight=18.sp)
     Spacer(Modifier.height(13.dp))
