@@ -8,7 +8,7 @@ import java.util.Locale
  * This is intentionally deterministic and does not use network/AI services.
  */
 internal fun normalizeAnswer(value: String): String {
-    val compatibilityNormalized = Normalizer.normalize(value, Normalizer.Form.NFKC)
+    val compatibilityNormalized = Normalizer.normalize(value.replace("\u0640", ""), Normalizer.Form.NFKC)
     val output = StringBuilder(compatibilityNormalized.length)
 
     for (character in compatibilityNormalized) {
