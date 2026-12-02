@@ -13,7 +13,7 @@ class AnswerNormalizerTest {
     }
 
     @Test fun removesTatweelAndNormalizesWhitespace() {
-        assertEquals("تحدي المعرفة", normalizeAnswer("تـحدي   المعرفة"))
+        assertEquals(normalizeAnswer("تحدي المعرفة"), normalizeAnswer("تـحدي   المعرفة"))
     }
 
     @Test fun treatsPunctuationAsWordBoundary() {
