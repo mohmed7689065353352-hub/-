@@ -777,7 +777,7 @@ private val bank=listOf(
 
 
 )
-private fun normalize(v:String)=v.trim().lowercase().replace("أ","ا").replace("إ","ا").replace("آ","ا").replace("ى","ي").replace("ة","ه").replace(Regex("[ًٌٍَُِّْـ\\u200f\\u200e]"),"").replace(Regex("\\s+")," ")
+private fun normalize(v:String)=normalizeAnswer(v)
 
 @Composable private fun KnowledgeApp(context:Context){
  val prefs=remember{context.getSharedPreferences("knowledge_progress",Context.MODE_PRIVATE)}
